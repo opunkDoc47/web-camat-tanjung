@@ -1,0 +1,9 @@
+@extends('frontend.layouts.app')
+@section('content')
+    @include('frontend.components.hero')
+    @include('frontend.components.services')
+    @include('frontend.components.news')
+    @include('frontend.components.documents')
+    @include('frontend.components.gallery')
+    @include('frontend.components.cta')
+@endsection

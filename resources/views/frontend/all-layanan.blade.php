@@ -1,4 +1,4 @@
-@extends('frontend.layout')
+@extends('frontend.layouts.app')
 
 @section('title', 'Semua Layanan - Kantor Camat Tanjung')
 @section('meta_description', 'Daftar semua layanan yang tersedia di Kantor Camat Tanjung - Portal resmi Kecamatan Tanjung untuk pelayanan publik')

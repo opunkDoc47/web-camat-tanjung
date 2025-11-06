@@ -42,7 +42,7 @@ Route::post('/blog/{slug}/comment', [FrontendController::class, 'blogCommentStor
 
 // Document Routes
 Route::get('/documents', [FrontendController::class, 'documentIndex'])->name('frontend.document.index');
-Route::get('/documents/{id}/download', [FrontendController::class, 'documentDownload'])->name('frontend.document.download');
+Route::get('/documents/{id}', [FrontendController::class, 'documentDownload'])->name('frontend.document.download');
 
 // Gallery Routes
 Route::get('/gallery', [FrontendController::class, 'galleryIndex'])->name('frontend.gallery.index');
@@ -50,6 +50,10 @@ Route::get('/gallery', [FrontendController::class, 'galleryIndex'])->name('front
 // Profile Routes
 Route::get('/profile', [FrontendController::class, 'profileIndex'])->name('frontend.profile.index');
 Route::get('/profile/{slug}', [FrontendController::class, 'profileShow'])->name('frontend.profile.show');
+
+Route::get('/login', function(){
+   return redirect('/');
+})->name('login')->middleware('guest');
 
 // Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {

@@ -22,10 +22,10 @@ class FrontendController extends Controller
     public function home()
     {
         $kategoriLayanans = KategoriLayanan::all();
-        $recentBlogs = Blog::published()->latest()->limit(3)->get();
+        $recentBlogs = Blog::with('category')->published()->latest()->limit(3)->get();
         $recentDocuments = Document::latest()->limit(4)->get();
         $recentGalleries = Gallery::latest()->limit(4)->get();
-        return view('frontend.home', compact('kategoriLayanans', 'recentBlogs', 'recentDocuments', 'recentGalleries'));
+        return view('frontend.index', compact('kategoriLayanans', 'recentBlogs', 'recentDocuments', 'recentGalleries'));
     }
     
     /**
@@ -200,15 +200,27 @@ class FrontendController extends Controller
     /**
      * Download a document.
      */
-    public function documentDownload(Document $document)
+    public function documentDownload($documentId)
     {
+        $document = Document::findOrFail($documentId);
+
+        // Pastikan file ada
         if (!$document->file) {
             return redirect()->back()->with('error', 'File not found.');
         }
-        
-        return Storage::disk('public')->download($document->file, $document->title);
+
+        // Path ke file di storage
+        $filePath = storage_path('app/public/' . $document->file);
+
+        // Pastikan file benar-benar ada di storage
+        if (!file_exists($filePath)) {
+            return redirect()->back()->with('error', 'File not found in storage.');
+        }
+
+        // Unduh file
+        return response()->download($filePath, basename($document->file));
     }
-    
+
     /**
      * Display all gallery items.
      */
