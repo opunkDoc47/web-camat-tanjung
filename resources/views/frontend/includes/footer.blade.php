@@ -4,6 +4,9 @@
       <!-- About -->
       <div class="space-y-4">
         <div class="flex items-center gap-3">
+          @if($companyProfile && $companyProfile->nama_company)
+            <img src="{{ asset('storage/' . $companyProfile->logo) }}" alt="{{ $companyProfile->nama_company }}" class="h-9 w-10 " />
+          @else
           <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary-foreground">
               <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
@@ -15,14 +18,28 @@
               <path d="M10 18h4"/>
             </svg>
           </div>
+          @endif
           <div class="flex flex-col">
-            <span class="text-sm font-bold">Kantor Camat Tanjung</span>
-            <span class="text-xs text-muted-foreground">Lombok Utara</span>
+            @if($companyProfile && $companyProfile->nama_company)
+                <span class="text-sm font-bold">{{ $companyProfile->nama_company }}</span>
+                @if($companyProfile->kabupaten_provinsi)
+                    <span class="text-xs text-muted-foreground">{{ $companyProfile->kabupaten_provinsi }}</span>
+                @endif
+            @else
+                <span class="text-sm font-bold">Kantor Camat Tanjung</span>
+                <span class="text-xs text-muted-foreground">Lombok Utara</span>
+            @endif
           </div>
         </div>
-        <p class="text-sm text-muted-foreground">
-          Melayani masyarakat dengan sepenuh hati untuk Lombok Utara yang lebih baik.
-        </p>
+        @if($companyProfile && $companyProfile->deskripsi)
+            <p class="text-sm text-muted-foreground">
+                {{ $companyProfile->deskripsi }}
+            </p>
+        @else
+            <p class="text-sm text-muted-foreground">
+                Melayani masyarakat dengan sepenuh hati untuk Lombok Utara yang lebih baik.
+            </p>
+        @endif
       </div>
 
       <!-- Contact Info -->
@@ -34,23 +51,37 @@
               <path d="M20 10c0-4.4-3.6-8-8-8s-8 3.6-8 8 3.6 8 8 8 8-3.6 8-8z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
-            <p class="text-sm text-muted-foreground">
-              Jl. Raya Tanjung, Kec. Tanjung<br />
-              Lombok Utara, NTB 83352
-            </p>
+            @if($companyProfile && $companyProfile->alamat)
+                <p class="text-sm text-muted-foreground">
+                    {{ $companyProfile->alamat }}
+                </p>
+            @else
+                <p class="text-sm text-muted-foreground">
+                    Jl. Raya Tanjung, Kec. Tanjung<br />
+                    Lombok Utara, NTB 83352
+                </p>
+            @endif
           </div>
           <div class="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
-            <p class="text-sm text-muted-foreground">(0370) 123456</p>
+            @if($companyProfile && $companyProfile->no_telpon)
+                <p class="text-sm text-muted-foreground">{{ $companyProfile->no_telpon }}</p>
+            @else
+                <p class="text-sm text-muted-foreground">(0370) 123456</p>
+            @endif
           </div>
           <div class="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary">
               <rect width="20" height="16" x="2" y="4" rx="2"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-            <p class="text-sm text-muted-foreground">camat.tanjung@lombokutara.go.id</p>
+            @if($companyProfile && $companyProfile->email)
+                <p class="text-sm text-muted-foreground">{{ $companyProfile->email }}</p>
+            @else
+                <p class="text-sm text-muted-foreground">camat.tanjung@lombokutara.go.id</p>
+            @endif
           </div>
         </div>
       </div>
@@ -86,25 +117,61 @@
       <div class="space-y-4">
         <h3 class="text-sm font-semibold">Jam Pelayanan</h3>
         <div class="space-y-2">
-          <div class="text-sm">
-            <p class="font-medium">Senin - Kamis</p>
-            <p class="text-muted-foreground">08:00 - 16:00 WITA</p>
-          </div>
-          <div class="text-sm">
-            <p class="font-medium">Jumat</p>
-            <p class="text-muted-foreground">08:00 - 16:30 WITA</p>
-          </div>
-          <div class="text-sm">
-            <p class="font-medium text-destructive">Sabtu - Minggu</p>
-            <p class="text-muted-foreground">Libur</p>
-          </div>
+          @if($companyProfile && $companyProfile->jam_layanan)
+            @php
+              $jamLayanan = json_decode($companyProfile->jam_layanan, true);
+            @endphp
+            @if(is_array($jamLayanan))
+              @foreach($jamLayanan as $item)
+                <div class="text-sm">
+                  <p class="font-medium">{{ $item['hari'] ?? '' }}</p>
+                  <p class="text-muted-foreground">{{ $item['jam'] ?? '' }}</p>
+                </div>
+              @endforeach
+            @else
+              <!-- Default hours if no data -->
+              <div class="text-sm">
+                <p class="font-medium">Senin - Kamis</p>
+                <p class="text-muted-foreground">08:00 - 16:00 WITA</p>
+              </div>
+              <div class="text-sm">
+                <p class="font-medium">Jumat</p>
+                <p class="text-muted-foreground">08:00 - 16:30 WITA</p>
+              </div>
+              <div class="text-sm">
+                <p class="font-medium text-destructive">Sabtu - Minggu</p>
+                <p class="text-muted-foreground">Libur</p>
+              </div>
+            @endif
+          @else
+            <!-- Default hours if no data -->
+            <div class="text-sm">
+              <p class="font-medium">Senin - Kamis</p>
+              <p class="text-muted-foreground">08:00 - 16:00 WITA</p>
+            </div>
+            <div class="text-sm">
+              <p class="font-medium">Jumat</p>
+              <p class="text-muted-foreground">08:00 - 16:30 WITA</p>
+            </div>
+            <div class="text-sm">
+              <p class="font-medium text-destructive">Sabtu - Minggu</p>
+              <p class="text-muted-foreground">Libur</p>
+            </div>
+          @endif
         </div>
       </div>
     </div>
 
     <div class="mt-8 border-t pt-8 text-center">
       <p class="text-sm text-muted-foreground">
-        &copy; {{ date('Y') }} Kantor Camat Tanjung, Lombok Utara. Hak Cipta Dilindungi.
+        &copy; {{ date('Y') }} 
+        IT Diskominfo, 
+        @if($companyProfile && $companyProfile->kabupaten_provinsi)
+            {{ $companyProfile->kabupaten_provinsi }}
+        @else
+            Lombok Utara
+        @endif
+        . Hak Cipta Dilindungi.
       </p>
     </div>
   </div>

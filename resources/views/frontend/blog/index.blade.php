@@ -1,103 +1,136 @@
-@extends('frontend.layout')
+@extends('frontend.layouts.app')
 
 @section('title', 'Informasi')
 @section('meta_description', 'Informasi terkini dari Kantor Camat Tanjung - Temukan berita dan pengumuman terkini seputar Kecamatan Tanjung')
 
 @section('content')
-<div class="bg-gradient-to-br from-white to-green-50 rounded-3xl shadow-xl p-6 mb-8 border border-green-100">
-    <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-green-800 mb-2 flex items-center gap-3">
-            <i class="fas fa-newspaper text-green-600"></i>
-            Informasi
-            @if(request('type'))
-                <span class="text-lg font-normal">/ {{ request('type') }}</span>
-            @endif
-        </h1>
-        <p class="text-gray-600">Temukan berita dan pengumuman terkini seputar Kecamatan Tanjung</p>
+<section class="w-full py-20">
+  <div class="container px-4">
+    <div class="mb-12 text-center">
+      <h1 class="mb-4 text-3xl font-bold md:text-4xl">Informasi</h1>
+      <p class="mx-auto max-w-2xl text-muted-foreground">
+        Temukan berita dan pengumuman terkini seputar Kecamatan Tanjung
+      </p>
+    </div>
+    
+    <!-- Type Filter Buttons -->
+    <div class="mb-8 flex flex-wrap justify-center gap-2">
+      <a href="{{ route('frontend.blog.index') }}" 
+         class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors {{ !request('type') ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/80' }}">
+        Semua
+      </a>
+      <a href="{{ route('frontend.blog.index', ['type' => 'Berita']) }}" 
+         class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors {{ request('type') === 'Berita' ? 'bg-blue-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80' }}">
+        Berita
+      </a>
+      <a href="{{ route('frontend.blog.index', ['type' => 'Pengumuman']) }}" 
+         class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors {{ request('type') === 'Pengumuman' ? 'bg-purple-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80' }}">
+        Pengumuman
+      </a>
     </div>
     
     <!-- Search Form -->
-    <form method="GET" action="{{ route('frontend.blog.index') }}" class="mb-8 bg-white p-6 rounded-2xl shadow-md border border-gray-100">
-        <div class="flex flex-col md:flex-row gap-4">
-            <div class="flex-grow">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Kata Kunci</label>
-                <input type="text" name="search" placeholder="Cari informasi..." value="{{ request('search') }}" 
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition">
-            </div>
-            <div class="flex items-end gap-2">
-                <button type="submit" class="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md hover:shadow-lg transition flex items-center gap-2 flex-1 justify-center">
-                    <i class="fas fa-search"></i>
-                    <span>Cari</span>
-                </button>
-                <a href="{{ route('frontend.blog.index') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-4 rounded-lg transition flex items-center justify-center">
-                    <i class="fas fa-sync-alt"></i>
-                </a>
-            </div>
+    <div class="mb-12 max-w-2xl mx-auto">
+      <form method="GET" action="{{ route('frontend.blog.index') }}" class="flex flex-col sm:flex-row gap-2">
+        <div class="flex-grow">
+          <input type="text" name="search" placeholder="Cari informasi..." value="{{ request('search') }}" 
+              class="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-input">
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            Cari
+          </button>
+          <a href="{{ route('frontend.blog.index') }}" class="inline-flex h-10 items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 ring-offset-background transition-colors hover:bg-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            Reset
+          </a>
         </div>
         
         <!-- Hidden type filter to maintain context -->
         @if(request('type'))
             <input type="hidden" name="type" value="{{ request('type') }}">
         @endif
-    </form>
+      </form>
+    </div>
 
     <!-- Blog Posts -->
     @if($blogs->count() > 0)
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach($blogs as $blog)
-                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 flex flex-col h-full">
+                <a href="{{ route('frontend.blog.show', $blog->slug) }}" 
+                   class="group block rounded-xl border border-border bg-card shadow-sm transition-all hover:shadow-lg hover:shadow-primary/10 overflow-hidden">
+                    
                     @if($blog->image)
-                        <div class="overflow-hidden h-48">
-                            <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="h-48 w-full overflow-hidden">
+                            <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" 
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
                     @else
-                        <div class="bg-gradient-to-r from-green-400 to-green-600 h-48 flex items-center justify-center">
-                            <i class="fas fa-newspaper text-white text-5xl opacity-30"></i>
+                        <div class="h-48 w-full flex items-center justify-center bg-muted">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground/50">
+                                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2Z"/><path d="M12 12V2h4l3 5 3-5h4v10"/>
+                            </svg>
                         </div>
                     @endif
-                    <div class="p-5 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                                {{ $blog->type == 'Berita' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' }}">
-                                {{ $blog->type }}
-                            </span>
-                            <span class="text-xs text-gray-500 whitespace-nowrap">{{ $blog->formatted_published_at }}</span>
+
+                    <div class="p-6">
+                        <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            @if($blog->category)
+                                <span class="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+                                    {{ $blog->category->name }}
+                                </span>
+                            @endif
+
+                            @if($blog->type == 'Berita')
+                                <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                                    {{ $blog->type }}
+                                </span>
+                            @elseif($blog->type == 'Pengumuman')
+                                <span class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-800">
+                                    {{ $blog->type }}
+                                </span>
+                            @endif
+
+                            <div class="flex items-center gap-1 text-xs text-muted-foreground">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3">
+                                    <path d="M8 2v4"/>
+                                    <path d="M16 2v4"/>
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                    <path d="M3 10h18"/>
+                                </svg>
+                                {{ $blog->formatted_published_at }}
+                            </div>
                         </div>
-                        <h2 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2">
-                            <a href="{{ route('frontend.blog.show', $blog->slug) }}" class="hover:text-green-600 transition">
-                                {{ $blog->title }}
-                            </a>
+                        <h2 class="text-lg font-semibold mb-2 line-clamp-2 transition-colors group-hover:text-primary">
+                            {{ $blog->title }}
                         </h2>
-                        <p class="text-gray-600 text-sm mb-4 flex-grow line-clamp-3">{{ $blog->excerpt }}</p>
-                        <div class="flex justify-between items-center mt-auto pt-2">
-                            <span class="text-xs text-gray-500 flex items-center gap-1">
-                                <i class="fas fa-folder text-xs"></i>
-                                {{ $blog->category->name }}
-                            </span>
-                            <a href="{{ route('frontend.blog.show', $blog->slug) }}" class="text-green-600 hover:text-green-800 text-sm font-semibold flex items-center gap-1 group">
-                                Baca <i class="fas fa-arrow-right ml-1 transition-transform duration-200 group-hover:translate-x-1"></i>
-                            </a>
-                        </div>
+                        
+                        <p class="text-muted-foreground line-clamp-3 text-sm">
+                            {{ $blog->excerpt }}
+                        </p>
                     </div>
-                </div>
+                </a>
             @endforeach
         </div>
 
         <!-- Pagination -->
-        <div class="mt-8 flex justify-center">
+        @if($blogs->hasPages())
+        <div class="mt-12">
             {{ $blogs->links() }}
         </div>
+        @endif
     @else
-        <div class="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
-            <i class="fas fa-newspaper text-5xl text-gray-300 mb-4"></i>
-            <h3 class="text-xl font-medium text-gray-700 mb-2">Tidak ada informasi ditemukan</h3>
+        <div class="rounded-xl border border-border bg-card p-12 text-center text-card-foreground shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-12 w-12 text-muted-foreground/50 mb-4">
+                <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+            </svg>
+            <h3 class="text-xl font-medium text-foreground mb-2">Tidak ada informasi ditemukan</h3>
             @if(request('type'))
-                <p class="text-gray-500 max-w-md mx-auto">Belum ada {{ strtolower(request('type')) }} yang dipublikasikan.</p>
+                <p class="text-muted-foreground max-w-md mx-auto">Belum ada {{ strtolower(request('type')) }} yang dipublikasikan.</p>
             @else
-                <p class="text-gray-500 max-w-md mx-auto">Silakan coba kata kunci pencarian yang berbeda.</p>
+                <p class="text-muted-foreground max-w-md mx-auto">Silakan coba kata kunci pencarian yang berbeda.</p>
             @endif
         </div>
     @endif
-</div>
-
+  </div>
+</section>
 @endsection

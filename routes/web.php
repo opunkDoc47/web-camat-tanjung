@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KategoriLayananController;
 use App\Http\Controllers\Admin\FormLayananController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\AjuanMasyarakatController as FrontendAjuanMasyarakatController;
 
@@ -51,12 +53,12 @@ Route::get('/gallery', [FrontendController::class, 'galleryIndex'])->name('front
 Route::get('/profile', [FrontendController::class, 'profileIndex'])->name('frontend.profile.index');
 Route::get('/profile/{slug}', [FrontendController::class, 'profileShow'])->name('frontend.profile.show');
 
-Route::get('/login', function(){
-   return redirect('/');
-})->name('login')->middleware('guest');
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class, 'login'])->name('login.post')->middleware('guest');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Admin Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
     Route::resource('kategori-layanan', KategoriLayananController::class);
@@ -67,6 +69,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('document', DocumentController::class);
     Route::resource('gallery', GalleryController::class);
     Route::resource('profile', ProfileController::class);
+    
+    // Company Profile Routes
+    Route::get('/company-profile', [CompanyProfileController::class, 'index'])->name('company-profile.index');
+    Route::put('/company-profile', [CompanyProfileController::class, 'update'])->name('company-profile.update');
     
     // Comment management route
     Route::delete('/comments/{id}', [BlogController::class, 'destroyComment'])->name('comments.destroy');

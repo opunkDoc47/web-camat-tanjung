@@ -12,10 +12,14 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="@yield('title', 'Kantor Camat Tanjung')">
     <meta property="og:description" content="@yield('meta_description', 'Kantor Camat Tanjung - Portal resmi Kecamatan Tanjung untuk pelayanan publik dan informasi terkini')">
+    
+    <link rel="icon" type="image/png" href="{{ asset('/images/favicon-96x96.png') }}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('/images/favicon.svg') }}" />
+    <link rel="shortcut icon" href="{{ asset('/images/favicon.ico') }}" />
     @hasSection('meta_image')
         <meta property="og:image" content="@yield('meta_image')">
     @else
-        <meta property="og:image" content="{{ asset('favicon.ico') }}">
+        <meta property="og:image" content="{{ asset('/images/favicon.ico') }}">
     @endif
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -25,7 +29,7 @@
     @hasSection('meta_image')
         <meta property="twitter:image" content="@yield('meta_image')">
     @else
-        <meta property="twitter:image" content="{{ asset('favicon.ico') }}">
+        <meta property="twitter:image" content="{{ asset('/images/favicon.ico') }}">
     @endif
 
     <!-- Fonts -->

@@ -1,96 +1,123 @@
-@extends('frontend.layout')
+@extends('frontend.layouts.app')
 
 @section('title', 'Blog - ' . $category->name)
 
 @section('content')
-<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-    <div class="lg:col-span-3">
-        <div class="bg-gradient-to-br from-white to-green-50 rounded-3xl shadow-xl p-6 mb-6 border border-green-100">
-            <div class="mb-6">
-                <h1 class="text-3xl font-extrabold text-green-800 mb-2 flex items-center gap-3">
-                    <i class="fas fa-folder text-green-600"></i>
-                    {{ $category->name }}
-                </h1>
-                <p class="text-gray-600">Berita dan pengumuman dalam kategori {{ $category->name }}</p>
-            </div>
-            
-            <!-- Blog Posts -->
-            @if($blogs->count() > 0)
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($blogs as $blog)
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 flex flex-col h-full">
-                            @if($blog->image)
-                                <div class="overflow-hidden h-48">
-                                    <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
-                                </div>
-                            @else
-                                <div class="bg-gradient-to-r from-green-400 to-green-600 h-48 flex items-center justify-center">
-                                    <i class="fas fa-newspaper text-white text-5xl opacity-30"></i>
-                                </div>
-                            @endif
-                            <div class="p-5 flex flex-col flex-grow">
-                                <div class="flex justify-between items-start mb-3">
-                                    <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                                        {{ $blog->type == 'Berita' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' }}">
-                                        {{ $blog->type }}
-                                    </span>
-                                    <span class="text-xs text-gray-500 whitespace-nowrap">{{ $blog->formatted_published_at }}</span>
-                                </div>
-                                <h2 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2">
-                                    <a href="{{ route('frontend.blog.show', $blog->slug) }}" class="hover:text-green-600 transition">
-                                        {{ $blog->title }}
-                                    </a>
-                                </h2>
-                                <p class="text-gray-600 text-sm mb-4 flex-grow line-clamp-3">{{ $blog->excerpt }}</p>
-                                <div class="flex justify-between items-center mt-auto pt-2">
-                                    <span class="text-xs text-gray-500 flex items-center gap-1">
-                                        <i class="fas fa-folder text-xs"></i>
+<section class="w-full py-20">
+  <div class="container px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div class="lg:col-span-3">
+        <div class="mb-12 text-center">
+          <h1 class="mb-4 text-3xl font-bold md:text-4xl">{{ $category->name }}</h1>
+          <p class="mx-auto max-w-2xl text-muted-foreground">
+            Berita dan pengumuman dalam kategori {{ $category->name }}
+          </p>
+        </div>
+        
+        <!-- Blog Posts -->
+        @if($blogs->count() > 0)
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @foreach($blogs as $blog)
+                    <a href="{{ route('frontend.blog.show', $blog->slug) }}" 
+                       class="group block rounded-xl border border-border bg-card shadow-sm transition-all hover:shadow-lg hover:shadow-primary/10 overflow-hidden">
+                        
+                        @if($blog->image)
+                            <div class="h-48 w-full overflow-hidden">
+                                <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" 
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                        @else
+                            <div class="h-48 w-full flex items-center justify-center bg-muted">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground/50">
+                                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2Z"/><path d="M12 12V2h4l3 5 3-5h4v10"/>
+                                </svg>
+                            </div>
+                        @endif
+
+                        <div class="p-6">
+                            <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                @if($blog->category)
+                                    <span class="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
                                         {{ $blog->category->name }}
                                     </span>
-                                    <a href="{{ route('frontend.blog.show', $blog->slug) }}" class="text-green-600 hover:text-green-800 text-sm font-semibold flex items-center gap-1 group">
-                                        Baca <i class="fas fa-arrow-right ml-1 transition-transform duration-200 group-hover:translate-x-1"></i>
-                                    </a>
+                                @endif
+
+                                @if($blog->type == 'Berita')
+                                    <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
+                                        {{ $blog->type }}
+                                    </span>
+                                @elseif($blog->type == 'Pengumuman')
+                                    <span class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-800">
+                                        {{ $blog->type }}
+                                    </span>
+                                @endif
+
+                                <div class="flex items-center gap-1 text-xs text-muted-foreground">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3">
+                                        <path d="M8 2v4"/>
+                                        <path d="M16 2v4"/>
+                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                        <path d="M3 10h18"/>
+                                    </svg>
+                                    {{ $blog->formatted_published_at }}
                                 </div>
                             </div>
+                            <h2 class="text-lg font-semibold mb-2 line-clamp-2 transition-colors group-hover:text-primary">
+                                {{ $blog->title }}
+                            </h2>
+                            
+                            <p class="text-muted-foreground line-clamp-3 text-sm">
+                                {{ $blog->excerpt }}
+                            </p>
                         </div>
-                    @endforeach
-                </div>
-
-                <!-- Pagination -->
-                <div class="mt-8 flex justify-center">
-                    {{ $blogs->links() }}
-                </div>
-            @else
-                <div class="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
-                    <i class="fas fa-newspaper text-5xl text-gray-300 mb-4"></i>
-                    <h3 class="text-xl font-medium text-gray-700 mb-2">Tidak ada berita dalam kategori ini</h3>
-                    <p class="text-gray-500 max-w-md mx-auto">Belum ada berita atau pengumuman yang dipublikasikan dalam kategori {{ $category->name }}.</p>
-                </div>
-            @endif
-        </div>
-    </div>
-
-    <!-- Categories Sidebar -->
-    <div class="lg:col-span-1">
-        <div class="bg-white rounded-2xl shadow-md p-6 sticky top-6 border border-gray-100">
-            <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <i class="fas fa-tags text-green-600"></i>
-                Kategori
-            </h2>
-            <ul class="space-y-2">
-                @foreach($categories as $cat)
-                    <li>
-                        <a href="{{ route('frontend.blog.category', $cat->slug) }}" 
-                           class="block px-4 py-3 rounded-lg transition {{ $cat->id == $category->id ? 'bg-green-100 text-green-800 font-medium' : 'hover:bg-gray-100 text-gray-600' }}">
-                            <div class="flex justify-between items-center">
-                                <span>{{ $cat->name }}</span>
-                                <i class="fas fa-chevron-right text-xs opacity-50"></i>
-                            </div>
-                        </a>
-                    </li>
+                    </a>
                 @endforeach
-            </ul>
+            </div>
+
+            <!-- Pagination -->
+            @if($blogs->hasPages())
+            <div class="mt-12">
+                {{ $blogs->links() }}
+            </div>
+            @endif
+        @else
+            <div class="rounded-xl border border-border bg-card p-12 text-center text-card-foreground shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-12 w-12 text-muted-foreground/50 mb-4">
+                    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+                </svg>
+                <h3 class="text-xl font-medium text-foreground mb-2">Tidak ada berita dalam kategori ini</h3>
+                <p class="text-muted-foreground max-w-md mx-auto">Belum ada berita atau pengumuman yang dipublikasikan dalam kategori {{ $category->name }}.</p>
+            </div>
+        @endif
+      </div>
+
+      <!-- Categories Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="bg-card rounded-xl border border-border p-6 sticky top-6">
+          <h2 class="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-primary">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2Z"/><path d="M12 12V2h4l3 5 3-5h4v10"/>
+            </svg>
+            Kategori
+          </h2>
+          <ul class="space-y-2">
+              @foreach($categories as $cat)
+                  <li>
+                      <a href="{{ route('frontend.blog.category', $cat->slug) }}" 
+                         class="block px-4 py-3 rounded-lg transition {{ $cat->id == $category->id ? 'bg-primary text-primary-foreground font-medium' : 'hover:bg-muted text-muted-foreground' }}">
+                          <div class="flex justify-between items-center">
+                              <span>{{ $cat->name }}</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 opacity-50">
+                                <path d="m9 18 6-6-6-6"/>
+                              </svg>
+                          </div>
+                      </a>
+                  </li>
+              @endforeach
+          </ul>
         </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 @endsection

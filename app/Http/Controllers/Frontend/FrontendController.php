@@ -11,6 +11,8 @@ use App\Models\Comment;
 use App\Models\Document;
 use App\Models\Gallery;
 use App\Models\Profile;
+use App\Models\CompanyProfile;
+use App\Models\AjuanMasyarakat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -23,9 +25,11 @@ class FrontendController extends Controller
     {
         $kategoriLayanans = KategoriLayanan::all();
         $recentBlogs = Blog::with('category')->published()->latest()->limit(3)->get();
-        $recentDocuments = Document::latest()->limit(4)->get();
-        $recentGalleries = Gallery::latest()->limit(4)->get();
-        return view('frontend.index', compact('kategoriLayanans', 'recentBlogs', 'recentDocuments', 'recentGalleries'));
+        $recentDocuments = Document::latest()->limit(8)->get();
+        $recentGalleries = Gallery::latest()->limit(8)->get();
+        $documentsFinished= AjuanMasyarakat::where('status', 'selesai')->count();
+        $companyProfile = CompanyProfile::first();
+        return view('frontend.index', compact('kategoriLayanans', 'recentBlogs', 'recentDocuments', 'recentGalleries', 'documentsFinished', 'companyProfile'));
     }
     
     /**
@@ -125,6 +129,24 @@ class FrontendController extends Controller
         $categories = Category::all();
         
         return view('frontend.blog.index', compact('blogs', 'categories', 'search', 'type', 'kategoriLayanans'));
+    }
+    
+    /**
+     * Display blogs by category.
+     */
+    public function blogByCategory(string $categorySlug)
+    {
+        $category = Category::where('slug', $categorySlug)->firstOrFail();
+        $kategoriLayanans = KategoriLayanan::all();
+        $categories = Category::all();
+        
+        $blogs = Blog::with('category')
+            ->where('category_id', $category->id)
+            ->published()
+            ->latest()
+            ->paginate(6);
+        
+        return view('frontend.blog.category', compact('category', 'categories', 'blogs', 'kategoriLayanans'));
     }
     
     /**

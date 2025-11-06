@@ -22,10 +22,10 @@
         </div>
 
         <!-- Nama kategori -->
-        <h3 class="text-xl font-semibold mb-2">{{ $kategori->nama_kategori }}</h3>
+        <h3 class="text-lg font-semibold mb-2">{{ $kategori->nama_kategori }}</h3>
 
         <!-- Deskripsi -->
-        <p class="text-muted-foreground mb-4">
+        <p class="text-muted-foreground mb-4 text-sm">
           Layanan yang dikelola oleh <span class="font-medium">{{ strtolower($kategori->nama_kategori) }}</span>.
         </p>
 
@@ -37,7 +37,7 @@
         @if($services->count() > 0)
           <ul class="space-y-1 mb-4">
             @foreach($services as $service)
-              <li class="flex items-start text-sm text-gray-700">
+              <li class="flex items-start text-sm text-muted-foreground">
                 <i class="fas fa-check-circle text-green-500 text-xs mt-1 mr-2"></i>
                 {{ $service->nama_layanan }}
               </li>

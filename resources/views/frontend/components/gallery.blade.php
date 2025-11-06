@@ -7,59 +7,35 @@
       </p>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      <!-- Gallery Item 1 -->
-      <div class="group relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-all hover:shadow-xl hover:shadow-primary/20" onclick="openModal('images/gallery-1.jpg', 'Pelayanan Prima', 'Petugas melayani masyarakat dengan ramah dan profesional')">
-        <div class="aspect-[4/3] overflow-hidden">
-          <img src="{{ asset('images/gallery-1.jpg') }}" alt="Pelayanan Prima" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute bottom-0 left-0 right-0 p-4 text-primary-foreground">
-            <h3 class="mb-1 text-lg font-semibold">Pelayanan Prima</h3>
-            <p class="text-sm opacity-90">Petugas melayani masyarakat dengan ramah dan profesional</p>
+    @if(isset($recentGalleries) && $recentGalleries->count() > 0)
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        @foreach($recentGalleries as $gallery)
+          <div class="group relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-all hover:shadow-xl hover:shadow-primary/20" onclick="openModal('{{ asset('storage/' . $gallery->image) }}', '{{ $gallery->title }}', '{{ $gallery->description ?? $gallery->created_at->format('d M Y') }}')">
+            @if($gallery->image)
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="{{ asset('storage/' . $gallery->image) }}" alt="{{ $gallery->title }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+              </div>
+            @else
+              <div class="aspect-[4/3] bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                <i class="fas fa-image text-white text-3xl opacity-30"></i>
+              </div>
+            @endif
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <div class="absolute bottom-0 left-0 right-0 p-4 text-primary-foreground">
+                <h3 class="mb-1 text-lg font-semibold">{{ $gallery->title }}</h3>
+                <p class="text-sm opacity-90">{{ $gallery->description ?? $gallery->created_at->format('d M Y') }}</p>
+              </div>
+            </div>
           </div>
-        </div>
+        @endforeach
       </div>
-      
-      <!-- Gallery Item 2 -->
-      <div class="group relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-all hover:shadow-xl hover:shadow-primary/20" onclick="openModal('images/gallery-2.jpg', 'Musyawarah Desa', 'Dialog aktif dengan masyarakat untuk pembangunan desa')">
-        <div class="aspect-[4/3] overflow-hidden">
-          <img src="{{ asset('images/gallery-2.jpg') }}" alt="Musyawarah Desa" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute bottom-0 left-0 right-0 p-4 text-primary-foreground">
-            <h3 class="mb-1 text-lg font-semibold">Musyawarah Desa</h3>
-            <p class="text-sm opacity-90">Dialog aktif dengan masyarakat untuk pembangunan desa</p>
-          </div>
-        </div>
+    @else
+      <div class="text-center py-8 bg-gray-50 rounded-xl border border-gray-100">
+        <i class="fas fa-images text-5xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-medium text-gray-700 mb-2">Belum ada galeri</h3>
+        <p class="text-gray-500 max-w-md mx-auto">Belum ada gambar yang diunggah.</p>
       </div>
-      
-      <!-- Gallery Item 3 -->
-      <div class="group relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-all hover:shadow-xl hover:shadow-primary/20" onclick="openModal('images/gallery-3.jpg', 'Upacara Bendera', 'Peringatan hari besar nasional di lingkungan kecamatan')">
-        <div class="aspect-[4/3] overflow-hidden">
-          <img src="{{ asset('images/gallery-3.jpg') }}" alt="Upacara Bendera" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute bottom-0 left-0 right-0 p-4 text-primary-foreground">
-            <h3 class="mb-1 text-lg font-semibold">Upacara Bendera</h3>
-            <p class="text-sm opacity-90">Peringatan hari besar nasional di lingkungan kecamatan</p>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Gallery Item 4 -->
-      <div class="group relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-all hover:shadow-xl hover:shadow-primary/20" onclick="openModal('images/gallery-4.jpg', 'Pembangunan Infrastruktur', 'Monitoring pembangunan infrastruktur di wilayah kecamatan')">
-        <div class="aspect-[4/3] overflow-hidden">
-          <img src="{{ asset('images/gallery-4.jpg') }}" alt="Pembangunan Infrastruktur" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute bottom-0 left-0 right-0 p-4 text-primary-foreground">
-            <h3 class="mb-1 text-lg font-semibold">Pembangunan Infrastruktur</h3>
-            <p class="text-sm opacity-90">Monitoring pembangunan infrastruktur di wilayah kecamatan</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    @endif
   </div>
   
   <!-- Modal for image preview -->
@@ -81,7 +57,7 @@
   
   <script>
     function openModal(imageSrc, title, description) {
-      document.getElementById('modalImage').src = '/' + imageSrc;
+      document.getElementById('modalImage').src = imageSrc;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalDescription').textContent = description;
       document.getElementById('galleryModal').classList.remove('hidden');
