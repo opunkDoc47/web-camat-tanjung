@@ -52,6 +52,23 @@
         </a>
       </div>
       @endforeach
+      <div class="group cursor-pointer rounded-xl border border-border/50 bg-card p-6 text-card-foreground shadow-sm transition-all hover:border-primary hover:shadow-lg">
+        <!-- Icon -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtkjdOCncScZKnNJnzHyirEs1x-zo-beE9Qg&s" alt="" srcset="" class="h-12 w-12">
+
+        <!-- Nama kategori -->
+        <h3 class="text-lg font-semibold mb-2">E Lapor</h3>
+
+        <!-- Deskripsi -->
+        <p class="text-muted-foreground mb-4 text-sm">
+          Layanan E Lapor yang dikelola oleh Kementerian Pembiayaan Negara.
+        </p>
+        <!-- Tombol Lihat semua -->
+        <a href="https://www.lapor.go.id/"  target="_blank"
+           class="text-primary font-semibold text-sm flex items-center group-hover:underline">
+          Kunjungi Website <i class="fas fa-arrow-right ml-1 text-xs"></i>
+        </a>
+      </div>
     </div>
   </div>
 </section>

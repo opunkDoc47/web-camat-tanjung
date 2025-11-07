@@ -60,6 +60,36 @@
                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>
+            
+            <!-- Instagram URL -->
+            <div class="mb-4">
+                <label for="instagram_url" class="block text-gray-700 font-medium mb-2">Instagram URL</label>
+                <input type="url" name="instagram_url" id="instagram_url" value="{{ old('instagram_url', $companyProfile->instagram_url ?? '') }}"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://instagram.com/...">
+                @error('instagram_url')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+            
+            <!-- Facebook URL -->
+            <div class="mb-4">
+                <label for="facebook_url" class="block text-gray-700 font-medium mb-2">Facebook URL</label>
+                <input type="url" name="facebook_url" id="facebook_url" value="{{ old('facebook_url', $companyProfile->facebook_url ?? '') }}"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://facebook.com/...">
+                @error('facebook_url')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+            
+            <!-- YouTube URL -->
+            <div class="mb-4">
+                <label for="youtube_url" class="block text-gray-700 font-medium mb-2">YouTube URL</label>
+                <input type="url" name="youtube_url" id="youtube_url" value="{{ old('youtube_url', $companyProfile->youtube_url ?? '') }}"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://youtube.com/...">
+                @error('youtube_url')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
         </div>
         
         <!-- Alamat -->

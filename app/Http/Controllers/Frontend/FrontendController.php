@@ -27,7 +27,7 @@ class FrontendController extends Controller
         $recentBlogs = Blog::with('category')->published()->latest()->limit(3)->get();
         $recentDocuments = Document::latest()->limit(8)->get();
         $recentGalleries = Gallery::latest()->limit(8)->get();
-        $documentsFinished= AjuanMasyarakat::where('status', 'selesai')->count();
+        $documentsFinished= AjuanMasyarakat::where('status', 'setujui')->count();
         $companyProfile = CompanyProfile::first();
         return view('frontend.index', compact('kategoriLayanans', 'recentBlogs', 'recentDocuments', 'recentGalleries', 'documentsFinished', 'companyProfile'));
     }

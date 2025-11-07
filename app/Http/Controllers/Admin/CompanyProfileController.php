@@ -41,6 +41,9 @@ class CompanyProfileController extends Controller
             'jam_layanan' => 'nullable|array',
             'jam_layanan.*.hari' => 'nullable|string|max:255',
             'jam_layanan.*.jam' => 'nullable|string|max:255',
+            'instagram_url' => 'nullable|url|max:255',
+            'facebook_url' => 'nullable|url|max:255',
+            'youtube_url' => 'nullable|url|max:255',
         ]);
 
         // Handle logo upload

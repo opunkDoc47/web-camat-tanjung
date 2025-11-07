@@ -33,7 +33,7 @@
 
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         <div class="rounded-lg bg-primary-foreground/10 p-6 backdrop-blur-sm">
-          <div class="mb-2 text-3xl font-bold text-primary-foreground">{{ $documentsFinished ==0 ? '0' : $documentsFinished }}</div>
+          <div class="mb-2 text-3xl font-bold text-primary-foreground">{{ $documentsFinished }}</div>
           <div class="text-sm text-primary-foreground/80">Dokumen Terbit</div>
         </div>
         <div class="rounded-lg bg-primary-foreground/10 p-6 backdrop-blur-sm">

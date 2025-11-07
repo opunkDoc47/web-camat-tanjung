@@ -38,34 +38,6 @@
             <a href="{{ route('frontend.home') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.home') ? 'text-primary' : 'text-foreground' }}">
                 Beranda
             </a>
-            
-            <a href="{{ route('frontend.layanan.all') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.layanan.*') ? 'text-primary' : 'text-foreground' }}">
-                Layanan
-            </a>
-            
-            <div class="relative group dropdown-container">
-                <button class="flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.blog.*') ? 'text-primary' : 'text-foreground' }} dropdown-toggle">
-                    Informasi
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-muted-foreground"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div class="absolute left-0 mt-2 w-48 rounded-md border bg-background p-1 shadow-lg hidden group-hover:block z-50 dropdown-menu">
-                    <a href="{{ route('frontend.blog.index', ['type' => 'Berita']) }}" class="block w-full rounded-sm px-3 py-1.5 text-sm text-foreground hover:bg-muted">
-                        Berita
-                    </a>
-                    <a href="{{ route('frontend.blog.index', ['type' => 'Pengumuman']) }}" class="block w-full rounded-sm px-3 py-1.5 text-sm text-foreground hover:bg-muted">
-                        Pengumuman
-                    </a>
-                </div>
-            </div>
-            
-            <a href="{{ route('frontend.document.index') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.document.*') ? 'text-primary' : 'text-foreground' }}">
-                Unduh Peraturan
-            </a>
-            
-            <a href="{{ route('frontend.gallery.index') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.gallery.*') ? 'text-primary' : 'text-foreground' }}">
-                Galeri
-            </a>
-            
             <div class="relative group dropdown-container">
                 <button class="flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.profile.*') ? 'text-primary' : 'text-foreground' }} dropdown-toggle">
                     Profile
@@ -87,7 +59,32 @@
                     @endif
                 </div>
             </div>
-
+             <div class="relative group dropdown-container">
+                <button class="flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.blog.*') ? 'text-primary' : 'text-foreground' }} dropdown-toggle">
+                    Informasi
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-muted-foreground"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="absolute left-0 mt-2 w-48 rounded-md border bg-background p-1 shadow-lg hidden group-hover:block z-50 dropdown-menu">
+                    <a href="{{ route('frontend.blog.index', ['type' => 'Berita']) }}" class="block w-full rounded-sm px-3 py-1.5 text-sm text-foreground hover:bg-muted">
+                        Berita
+                    </a>
+                    <a href="{{ route('frontend.blog.index', ['type' => 'Pengumuman']) }}" class="block w-full rounded-sm px-3 py-1.5 text-sm text-foreground hover:bg-muted">
+                        Pengumuman
+                    </a>
+                </div>
+            </div>
+            
+            <a href="{{ route('frontend.layanan.all') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.layanan.*') ? 'text-primary' : 'text-foreground' }}">
+                Layanan
+            </a>
+            
+           
+            <a href="{{ route('frontend.gallery.index') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.gallery.*') ? 'text-primary' : 'text-foreground' }}">
+                Galeri
+            </a>
+             <a href="{{ route('frontend.document.index') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.document.*') ? 'text-primary' : 'text-foreground' }}">
+                Unduh Peraturan
+            </a>
             <a href="{{ route('frontend.ajuan.check-status') }}" class="text-sm font-medium transition-colors hover:text-primary {{ request()->routeIs('frontend.ajuan.check-status') || request()->routeIs('frontend.ajuan.show-by-code') ? 'text-primary' : 'text-foreground' }}">
                 Cek Status Ajuan
             </a>

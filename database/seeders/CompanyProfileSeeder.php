@@ -26,7 +26,10 @@ class CompanyProfileSeeder extends Seeder
                 ['hari' => 'Senin - Kamis', 'jam' => '08:00 - 16:00 WITA'],
                 ['hari' => 'Jumat', 'jam' => '08:00 - 16:30 WITA'],
                 ['hari' => 'Sabtu - Minggu', 'jam' => 'Libur']
-            ])
+            ]),
+            'instagram_url' => null,
+            'facebook_url' => null,
+            'youtube_url' => null,
         ]);
     }
 }

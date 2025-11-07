@@ -19,5 +19,8 @@ class CompanyProfile extends Model
         'email',
         'logo',
         'jam_layanan',
+        'instagram_url',
+        'facebook_url',
+        'youtube_url',
     ];
 }
