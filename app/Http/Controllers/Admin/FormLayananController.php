@@ -42,6 +42,7 @@ class FormLayananController extends Controller
      */
     public function byCategory(Request $request, string $categoryId)
     {
+        $kategoriId = $request->get('kategori_id');
         $kategori = KategoriLayanan::findOrFail($categoryId);
         $search = $request->get('search');
         
