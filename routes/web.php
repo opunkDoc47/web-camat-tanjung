@@ -25,7 +25,6 @@ use App\Http\Controllers\Frontend\AjuanMasyarakatController as FrontendAjuanMasy
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
 // Frontend Routes
 Route::get('/', [FrontendController::class, 'home'])->name('frontend.home');
 Route::get('/layanan', [FrontendController::class, 'allLayanan'])->name('frontend.layanan.all');
