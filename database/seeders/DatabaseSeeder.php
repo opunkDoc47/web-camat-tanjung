@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Database\Seeders\KategoriLayananSeeder;
 use Database\Seeders\FormLayananSeeder;
 use Database\Seeders\UserSeeder;
+use Database\Seeders\CompanyProfileSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -19,6 +20,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             KategoriLayananSeeder::class,
             FormLayananSeeder::class,
+            CompanyProfileSeeder::class
         ]);
     }
 }

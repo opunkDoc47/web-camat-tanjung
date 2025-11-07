@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Dashboard')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -195,13 +196,22 @@
                             </div>
                         </div>
                         <div class="relative">
-                            <form action="{{ route('logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="flex items-center text-gray-600 hover:text-primary focus:outline-none text-sm">
-                                    <i class="fas fa-sign-out-alt mr-1"></i> 
-                                    <span class="hidden md:inline">Logout</span>
-                                </button>
-                            </form>
+                            <button id="userDropdownButton" class="flex items-center text-gray-600 hover:text-primary focus:outline-none text-sm">
+                                <i class="fas fa-cog mr-1"></i> 
+                                <span class="hidden md:inline">Pengaturan</span>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div id="userDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden z-50">
+                                <a href="{{ route('admin.change-password') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-key mr-2"></i> Ganti Password
+                                </a>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -237,6 +247,21 @@
     <script>
         document.getElementById('sidebarToggle').addEventListener('click', function() {
             document.querySelector('.sidebar').classList.toggle('hidden');
+        });
+        
+        // Dropdown toggle
+        document.getElementById('userDropdownButton').addEventListener('click', function() {
+            document.getElementById('userDropdown').classList.toggle('hidden');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdownButton = document.getElementById('userDropdownButton');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (dropdownButton && dropdown && !dropdownButton.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
         });
     </script>
 </body>

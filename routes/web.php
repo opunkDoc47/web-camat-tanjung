@@ -85,4 +85,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     
     // Document download route
     Route::get('/document/{document}/download', [DocumentController::class, 'download'])->name('document.download');
+    
+    // Change password routes
+    Route::get('/change-password', [DashboardController::class, 'showChangePasswordForm'])->name('change-password');
+    Route::post('/change-password', [DashboardController::class, 'changePassword'])->name('change-password.post');
 });
