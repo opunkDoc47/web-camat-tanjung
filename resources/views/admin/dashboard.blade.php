@@ -35,8 +35,8 @@
             <div class="flex items-start">
                 <i class="fas fa-inbox text-amber-600 mt-1 mr-3"></i>
                 <div>
-                    <h3 class="font-medium text-gray-800">Ajuan Masyarakat</h3>
-                    <p class="text-sm text-gray-600 mt-1">Pantau dan proses pengajuan masyarakat</p>
+                    <h3 class="font-medium text-gray-800">Permohonan</h3>
+                    <p class="text-sm text-gray-600 mt-1">Pantau dan proses permohonan masyarakat</p>
                 </div>
             </div>
         </div>
@@ -100,21 +100,21 @@
         </div>
     </div>
     
-    <!-- Ajuan Masyarakat Card -->
+    <!-- Permohonan Card -->
     <div class="stat-card bg-white rounded-xl shadow-sm p-6 border border-gray-100">
         <div class="flex items-center">
             <div class="p-3 rounded-lg bg-amber-50 text-amber-600 mr-4">
                 <i class="fas fa-inbox fa-lg"></i>
             </div>
             <div>
-                <p class="text-gray-500 text-sm">Ajuan Masyarakat</p>
+                <p class="text-gray-500 text-sm">Permohonan</p>
                 <h2 class="text-2xl font-bold text-gray-800">{{ $ajuanCount }}</h2>
             </div>
         </div>
         <div class="mt-4">
             <div class="flex items-center text-sm text-gray-500">
                 <i class="fas fa-info-circle mr-1"></i>
-                <span>Pengajuan masyarakat</span>
+                <span>Permohonan masyarakat</span>
             </div>
         </div>
     </div>
@@ -162,10 +162,10 @@
     </div>
 </div>
 
-<!-- Recent Ajuan Table -->
+<!-- Recent Permohonan Table -->
 <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-6">
     <div class="flex items-center justify-between mb-6">
-        <h2 class="text-lg font-semibold text-gray-800">Ajuan Masyarakat Terbaru</h2>
+        <h2 class="text-lg font-semibold text-gray-800">Permohonan Terbaru</h2>
         <a href="{{ route('admin.ajuan-masyarakat.index') }}" class="text-primary hover:text-primary-dark text-sm font-medium">
             Lihat Semua <i class="fas fa-arrow-right ml-1"></i>
         </a>
@@ -201,7 +201,7 @@
     @else
         <div class="text-center py-8">
             <i class="fas fa-inbox text-gray-300 text-4xl mb-3"></i>
-            <p class="text-gray-500">Belum ada ajuan masyarakat</p>
+            <p class="text-gray-500">Belum ada permohonan</p>
         </div>
     @endif
 </div>

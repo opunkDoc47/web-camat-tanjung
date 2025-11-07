@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\KategoriLayanan;
-use App\Models\FormLayanan;
-use App\Models\Blog;
 use App\Models\AjuanMasyarakat;
+use App\Models\Blog;
 use App\Models\Document;
 use App\Models\Gallery;
 use App\Models\User;
+use App\Models\KategoriLayanan;
+use App\Models\FormLayanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -17,32 +17,41 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    /**
+     * Display the admin dashboard.
+     */
     public function index()
     {
+        // Get counts for various entities
         $kategoriCount = KategoriLayanan::count();
         $formCount = FormLayanan::count();
         $blogCount = Blog::count();
-        $ajuanCount = AjuanMasyarakat::count();
-        $newAjuanCount = AjuanMasyarakat::where('status', 'baru')->count();
         $documentCount = Document::count();
         $galleryCount = Gallery::count();
         $userCount = User::count();
+        $ajuanCount = AjuanMasyarakat::count();
         
-        // Get recent ajuan for the table
+        // Get count of new ajuan masyarakat (status = 'baru')
+        $newAjuanCount = AjuanMasyarakat::where('status', 'baru')->count();
+        
+        // Get recent ajuan masyarakat (last 5)
         $recentAjuan = AjuanMasyarakat::with('formLayanan')
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();
         
+        // Pass the new ajuan count to view (for menu badge)
+        view()->share('newAjuanCount', $newAjuanCount);
+        
         return view('admin.dashboard', compact(
-            'kategoriCount', 
-            'formCount', 
-            'blogCount', 
-            'ajuanCount', 
-            'newAjuanCount',
-            'documentCount', 
-            'galleryCount', 
+            'kategoriCount',
+            'formCount',
+            'blogCount',
+            'documentCount',
+            'galleryCount',
             'userCount',
+            'ajuanCount',
+            'newAjuanCount',
             'recentAjuan'
         ));
     }

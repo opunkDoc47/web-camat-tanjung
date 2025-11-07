@@ -83,9 +83,29 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         @if(is_array($ajuanMasyarakat->hasil_form_inputan))
             @foreach($ajuanMasyarakat->hasil_form_inputan as $key => $value)
+            @php
+                // Skip WhatsApp field
+                if (in_array(strtolower($key), ['whatsapp', 'no_wa', 'nomor_wa', 'whatsapp_number', 'no_whatsapp'])) {
+                    continue;
+                }
+            @endphp
             <div class="flex">
               <span class="font-medium w-40 text-muted-foreground">{{ ucfirst(str_replace('_', ' ', $key)) }}:</span>
-              <span>{{ is_array($value) ? implode(', ', $value) : $value }}</span>
+              <span>
+                @if(is_string($value) && strpos($value, 'form_files/') === 0)
+                    <!-- This is an uploaded file -->
+                    <a href="{{ asset('storage/' . $value) }}" target="_blank" class="inline-flex items-center rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 mr-1">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                      Lihat File
+                    </a>
+                @else
+                    {{ is_array($value) ? implode(', ', $value) : $value }}
+                @endif
+              </span>
             </div>
             @endforeach
         @else

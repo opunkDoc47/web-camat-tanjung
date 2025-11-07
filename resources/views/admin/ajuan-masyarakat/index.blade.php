@@ -1,13 +1,13 @@
 @extends('admin.layout')
 
-@section('title', 'Ajuan Masyarakat')
+@section('title', 'Permohonan')
 
-@section('header', 'Ajuan Masyarakat')
+@section('header', 'Permohonan')
 
 @section('content')
 <div class="bg-white rounded-lg shadow-md p-6">
     <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-semibold">Daftar Ajuan Masyarakat</h2>
+        <h2 class="text-xl font-semibold">Daftar Permohonan</h2>
     </div>
 
     <!-- Search and Filter Form -->
@@ -16,7 +16,7 @@
             <div class="flex-grow">
                 <input type="text" name="search" value="{{ request('search') }}" 
                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                       placeholder="Cari kode ajuan...">
+                       placeholder="Cari kode permohonan...">
             </div>
             <div>
                 <select name="status" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
@@ -45,10 +45,10 @@
             <thead>
                 <tr>
                     <th class="py-2 px-4 bg-gray-100 text-left">No</th>
-                    <th class="py-2 px-4 bg-gray-100 text-left">Kode Ajuan</th>
+                    <th class="py-2 px-4 bg-gray-100 text-left">Kode Permohonan</th>
                     <th class="py-2 px-4 bg-gray-100 text-left">Layanan</th>
                     <th class="py-2 px-4 bg-gray-100 text-left">Bidang/Seksi</th>
-                    <th class="py-2 px-4 bg-gray-100 text-left">Tanggal Ajuan</th>
+                    <th class="py-2 px-4 bg-gray-100 text-left">Tanggal Permohonan</th>
                     <th class="py-2 px-4 bg-gray-100 text-left">Status</th>
                     <th class="py-2 px-4 bg-gray-100 text-left">Aksi</th>
                 </tr>
@@ -99,12 +99,12 @@
                                 }
                                 
                                 // Generate WhatsApp message
-                                $message = "Status ajuan layanan Anda dengan kode *" . $ajuan->code . "* telah diperbarui.\n\n";
+                                $message = "Status permohonan layanan Anda dengan kode *" . $ajuan->code . "* telah diperbarui.\n\n";
                                 $message .= "Status: Disetujui\n";
                                 if ($ajuan->file_path) {
                                     $message .= "File hasil telah tersedia untuk diunduh.\n";
                                 }
-                                $message .= "Ajuan Anda telah selesai diproses.\n\n";
+                                $message .= "Permohonan Anda telah selesai diproses.\n\n";
                                 $message .= "Untuk informasi lebih lanjut, kunjungi website kami.";
                                 $encodedMessage = urlencode($message);
                             @endphp
@@ -122,7 +122,7 @@
                 @empty
                 <tr>
                     <td colspan="7" class="py-4 px-4 text-center text-gray-500">
-                        Tidak ada data ajuan masyarakat
+                        Tidak ada data permohonan
                         @if(request('search') || request('status'))
                             dengan filter yang diterapkan
                         @endif

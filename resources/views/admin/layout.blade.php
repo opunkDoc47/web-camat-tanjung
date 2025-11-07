@@ -132,7 +132,7 @@
                 </a>
                 <a href="{{ route('admin.ajuan-masyarakat.index') }}" class="sidebar-item flex items-center py-3 px-4 rounded-lg transition duration-200 {{ request()->routeIs('admin.ajuan-masyarakat.*') ? 'active' : '' }}">
                     <i class="fas fa-inbox mr-3 ml-4"></i>
-                    <span>Ajuan Masyarakat</span>
+                    <span>Permohonan</span>
                     @if(isset($newAjuanCount) && $newAjuanCount > 0)
                         <span class="new-badge">{{ $newAjuanCount }}</span>
                     @endif

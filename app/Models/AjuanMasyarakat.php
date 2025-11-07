@@ -70,4 +70,28 @@ class AjuanMasyarakat extends Model
         
         return $classes[$this->status] ?? 'bg-gray-100 text-gray-800';
     }
+    
+    /**
+     * Get the file information for a specific form field
+     */
+    public function getFileInfo($fieldName)
+    {
+        if (!is_array($this->hasil_form_inputan) || !isset($this->hasil_form_inputan[$fieldName])) {
+            return null;
+        }
+        
+        $value = $this->hasil_form_inputan[$fieldName];
+        
+        // Check if this is a file path
+        if (is_string($value) && (strpos($value, 'form_files/') === 0)) {
+            $fileName = basename($value);
+            return [
+                'path' => $value,
+                'name' => $fileName,
+                'url' => asset('storage/' . $value)
+            ];
+        }
+        
+        return null;
+    }
 }

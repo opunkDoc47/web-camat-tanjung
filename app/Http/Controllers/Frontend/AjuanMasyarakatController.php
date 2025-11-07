@@ -20,14 +20,73 @@ class AjuanMasyarakatController extends Controller
         $formLayanan = FormLayanan::where('slug', $formLayananSlug)->firstOrFail();
         
         // Validate the request data
-        $validatedData = $request->validate([
+        $rules = [
             'hasil_form_inputan' => 'required|array',
-        ]);
+        ];
+        
+        // Add validation rules for all inputs based on form definition
+        if ($formLayanan->listinputan) {
+            $listinputan = json_decode($formLayanan->listinputan, true);
+            if (is_array($listinputan)) {
+                foreach ($listinputan as $index => $input) {
+                    $inputName = $input['nama'] ?? $index;
+                    $inputType = $input['type'] ?? 'text';
+                    
+                    // Set validation rules based on input type
+                    switch ($inputType) {
+                        case 'file':
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|file|max:2048'; // 2MB max
+                            break;
+                        case 'email':
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|email|max:255';
+                            break;
+                        case 'number':
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|numeric';
+                            break;
+                        case 'date':
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|date';
+                            break;
+                        case 'textarea':
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|string|max:5000';
+                            break;
+                        default:
+                            $rules['hasil_form_inputan.' . $inputName] = 'nullable|string|max:255';
+                            break;
+                    }
+                }
+            }
+        }
+        
+        $validatedData = $request->validate($rules);
+        
+        // Handle file uploads and collect all form data
+        $formData = $validatedData['hasil_form_inputan'] ?? [];
+        
+        if ($formLayanan->listinputan) {
+            $listinputan = json_decode($formLayanan->listinputan, true);
+            if (is_array($listinputan)) {
+                foreach ($listinputan as $index => $input) {
+                    $inputName = $input['nama'] ?? $index;
+                    $inputType = $input['type'] ?? 'text';
+                    
+                    // Handle file uploads specifically
+                    if ($inputType === 'file' && $request->hasFile('hasil_form_inputan.' . $inputName)) {
+                        $file = $request->file('hasil_form_inputan.' . $inputName);
+                        $filename = 'form_' . $formLayanan->id . '_' . time() . '_' . $file->getClientOriginalName();
+                        $path = $file->storeAs('form_files', $filename, 'public');
+                        
+                        // Store file path in form data
+                        $formData[$inputName] = $path;
+                    }
+                    // For non-file inputs, the data is already in $formData from validation
+                }
+            }
+        }
         
         // Create the ajuan masyarakat
         $ajuanMasyarakat = AjuanMasyarakat::create([
             'form_layanan_id' => $formLayanan->id,
-            'hasil_form_inputan' => $validatedData['hasil_form_inputan'],
+            'hasil_form_inputan' => $formData,
         ]);
         
         // Add notification message
